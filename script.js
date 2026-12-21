@@ -281,6 +281,127 @@ const PORTFOLIO_DATA = {
     });
   }
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Interactive grid background
+  const canvas = document.getElementById("bgCanvas");
+  if (canvas && !reducedMotion) {
+    const ctx = canvas.getContext("2d");
+    const pointer = { x: -9999, y: -9999, active: false };
+    let nodes = [];
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const spacing = width < 640 ? 96 : 84;
+      const cols = Math.ceil(width / spacing) + 1;
+      const rows = Math.ceil(height / spacing) + 1;
+      nodes = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const baseX = c * spacing;
+          const baseY = r * spacing;
+          nodes.push({
+            baseX,
+            baseY,
+            x: baseX,
+            y: baseY,
+            phase: (r * 0.65 + c * 0.45) % (Math.PI * 2)
+          });
+        }
+      }
+    }
+
+    function drawBackground(time) {
+      ctx.clearRect(0, 0, width, height);
+      const styles = getComputedStyle(root);
+      const dotColor = styles.getPropertyValue("--canvas-dot").trim();
+      const lineColor = styles.getPropertyValue("--canvas-line").trim();
+      const glowColor = styles.getPropertyValue("--canvas-glow").trim();
+      const t = time * 0.0011;
+
+      if (pointer.active) {
+        const grad = ctx.createRadialGradient(pointer.x, pointer.y, 8, pointer.x, pointer.y, 240);
+        grad.addColorStop(0, glowColor);
+        grad.addColorStop(1, "transparent");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      const maxDist = 145;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        let targetX = n.baseX + Math.cos(t + n.phase) * 3.5;
+        let targetY = n.baseY + Math.sin(t + n.phase) * 3.5;
+
+        if (pointer.active) {
+          const dx = pointer.x - targetX;
+          const dy = pointer.y - targetY;
+          const dist = Math.hypot(dx, dy);
+          if (dist < maxDist && dist > 0.001) {
+            const pull = (1 - dist / maxDist) * 14;
+            targetX += (dx / dist) * pull;
+            targetY += (dy / dist) * pull;
+          }
+        }
+
+        n.x += (targetX - n.x) * 0.12;
+        n.y += (targetY - n.y) * 0.12;
+
+        ctx.fillStyle = dotColor;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 1.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (pointer.active && Math.hypot(pointer.x - n.x, pointer.y - n.y) < 130) {
+          ctx.strokeStyle = lineColor;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(drawBackground);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    });
+    window.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    });
+    requestAnimationFrame(drawBackground);
+  }
+
+  // 3D Tilt on About photo frame
+  const aboutPhotoStage = document.getElementById("aboutPhotoStage");
+  if (aboutPhotoStage && !reducedMotion) {
+    const wrap = aboutPhotoStage.querySelector(".about-photo-wrap");
+    aboutPhotoStage.addEventListener("pointermove", (e) => {
+      const rect = aboutPhotoStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      wrap.style.setProperty("--tilt-x", `${(-ny * 7).toFixed(2)}deg`);
+      wrap.style.setProperty("--tilt-y", `${(nx * 8).toFixed(2)}deg`);
+    });
+    aboutPhotoStage.addEventListener("pointerleave", () => {
+      wrap.style.setProperty("--tilt-x", "0deg");
+      wrap.style.setProperty("--tilt-y", "0deg");
+    });
+  }
+
   // About / Profile
   const aboutPhoto = document.getElementById("aboutPhoto");
   const aboutLead = document.getElementById("aboutLead");

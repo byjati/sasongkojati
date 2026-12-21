@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
   <header class="site-header" id="top">
     <a href="#top" class="brand" id="brand-name">By Jati</a>
     <nav class="nav-links" aria-label="Primary navigation">
@@ -56,8 +58,12 @@
         <h2 class="section-title">About</h2>
       </div>
       <div class="about-grid" id="aboutGrid">
-        <div class="about-photo-wrap">
-          <img src="profile.png" alt="Sasongko Jati — By Jati" class="about-photo" id="aboutPhoto" />
+        <div class="about-photo-stage" id="aboutPhotoStage">
+          <div class="about-photo-wrap">
+            <span class="frame-tag frame-tag-tl">FRAME // 01</span>
+            <span class="frame-tag frame-tag-tr"><i class="rec-dot" aria-hidden="true"></i>VIEW</span>
+            <img src="profile.png" alt="Sasongko Jati — By Jati" class="about-photo" id="aboutPhoto" />
+          </div>
         </div>
         <div class="about-copy">
           <p class="about-lead" id="aboutLead"></p>

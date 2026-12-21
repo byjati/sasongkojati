@@ -169,12 +169,6 @@ const PORTFOLIO_DATA = {
       note: "Medical product catalogs, lookbooks & educational content."
     },
     {
-      period: "Oct 2022 — Jun 2024",
-      role: "Photographer & Retoucher",
-      company: "2icons",
-      note: "Commercial shoots and precision beauty/fashion retouching."
-    },
-    {
       period: "Feb 2019 — Oct 2024",
       role: "Photojournalist",
       company: "Koloni Gigs",

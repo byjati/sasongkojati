@@ -142,13 +142,13 @@ const PORTFOLIO_DATA = {
       period: "Sep 2026 — Dec 2026",
       role: "Photographer & Videographer",
       company: "Batik Nawilis & Sanarakarta",
-      note: "Video catalogs, lookbooks, storytelling & holiday campaigns."
+      note: "Video catalogs, lookbooks, storytelling & branding campaigns."
     },
      {
       period: "Jun 2026 — Sept 2026",
       role: "Videographer",
       company: "Aero Street",
-      note: "Produce high-quality product videos and short commercials for new sneaker releases, apparel lines & marketing campaigns"
+      note: "Produce high-quality video commercial for new sneaker releases, apparel lines & marketing campaigns"
     },
     {
       period: "May 2026 — Jun 2026",

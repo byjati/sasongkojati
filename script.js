@@ -177,7 +177,7 @@ const PORTFOLIO_DATA = {
     {
       period: "Jun 2017 — Present",
       role: "Freelance Photographer & Videographer",
-      company: "By Jati / Terimajadi Studio",
+      company: "By Jati",
       note: "Beauty, fashion editorial, commercial campaigns & studio work."
     }
   ],

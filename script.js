@@ -160,7 +160,7 @@ const PORTFOLIO_DATA = {
       period: "May 2025 — Apr 2026",
       role: "SPV Creative",
       company: "Nexus Management",
-      note: "Led 30+ brand video campaigns and storytelling shoots."
+      note: "Produced over 30+ content video campaigns for brands, resulting in increased social media engagement."
     },
     {
       period: "Jun 2024 — May 2025",
